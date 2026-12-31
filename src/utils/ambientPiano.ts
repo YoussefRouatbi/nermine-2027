@@ -1,7 +1,7 @@
 /** Background song from public/media/song.mp3 */
 const START_AT = 107; // seconds (1:47). Use 0 to start at the beginning.
-const VOLUME = 0.1; // 10%
-const SPEED = 0.75;
+const VOLUME = 0.05; // 10%
+const SPEED = 1;
 
 const song = new Audio('/media/song.mp3');
 song.volume = VOLUME;
