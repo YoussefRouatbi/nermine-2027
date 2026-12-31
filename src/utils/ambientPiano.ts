@@ -1,5 +1,5 @@
 /** Background song played through the visible YouTube player. */
-const VIDEO_ID = 'PASTE_VIDEO_ID_HERE'; // the part after "v=" in the YouTube link
+const VIDEO_ID = 'naUqWQ-of6o'; // the part after "v=" in the YouTube linkhttps://github.com/YoussefRouatbi/nermine-2027/blob/main/src/utils/ambientPiano.ts
 const START_AT = 107; // seconds where your line begins, e.g. 1:05 = 65
 const VOLUME = 25; // 0 to 100
 
