@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy-950: #0c0205;
+  --color-burgundy-900: #160409;
+  --color-burgundy-850: #1f060d;
+  --color-burgundy-800: #2b0912;
+  --color-crimson-700: #4a0f1c;
+  --color-crimson-600: #661728;
+  --color-cherry-500: #852236;
+  --color-ivory-50: #faf4e8;
+  --color-ivory-100: #f5ebd8;
+  --color-ivory-200: #ebd8b7;
+  --color-ivory-300: #d9c099;
+  --color-gold-300: #e6cf9e;
+  --color-gold-400: #d1b275;
+  --color-gold-500: #b89555;
+  --color-gold-600: #8d6f3c;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-italic: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0c0205;
+    color: #f5ebd8;
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #2a0811 0%, #140408 48%, #090104 100%);
+    min-height: 100vh;
+  }
+
+  /* Custom antique scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #120307;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #661728, #9c7c44);
+    border-radius: 999px;
+  }
+}
+
+/* Subtle organic film grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  z-index: 60;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation: grainShift 8s steps(10) infinite;
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -3%); }
+  20% { transform: translate(3%, -1%); }
+  30% { transform: translate(-1%, 4%); }
+  40% { transform: translate(2%, 2%); }
+  50% { transform: translate(-3%, 1%); }
+  60% { transform: translate(1%, -2%); }
+  70% { transform: translate(-2%, 3%); }
+  80% { transform: translate(3%, 1%); }
+  90% { transform: translate(-1%, -2%); }
+}
+
+@keyframes cinemaFlicker {
+  0%, 100% { opacity: 0.985; }
+  18% { opacity: 0.955; }
+  34% { opacity: 0.995; }
+  52% { opacity: 0.96; }
+  71% { opacity: 0.99; }
+  86% { opacity: 0.968; }
+}
+
+@keyframes projectorBeamPulse {
+  0%, 100% { opacity: 0.52; transform: scaleX(1); }
+  50% { opacity: 0.64; transform: scaleX(1.03); }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.24);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.2);
+  }
+  100% {
+    transform: translate3d(var(--petal-drift-x, 45px), 108vh, 0) rotate(var(--petal-rot, 160deg));
+    opacity: 0;
+  }
+}
+
+@keyframes dustFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: var(--dust-opacity, 0.55);
+  }
+  75% {
+    opacity: var(--dust-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--dust-x, 30px), var(--dust-y, -48px), 0);
+    opacity: 0;
+  }
+}
+
+.animate-cinema-flicker {
+  animation: cinemaFlicker 4.5s infinite;
+}
+
+.animate-beam-pulse {
+  animation: projectorBeamPulse 7s ease-in-out infinite;
+}
+
+/* Warm textured archival letter paper */
+.ivory-paper {
+  background-color: #f3e8d3;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 250, 238, 0.72), transparent 58%),
+    radial-gradient(ellipse at 85% 90%, rgba(196, 164, 120, 0.24), transparent 56%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.055'/%3E%3C/svg%3E");
+  color: #2c1015;
+}
+
+/* Vintage dark crimson envelope linen texture */
+.envelope-linen {
+  background-color: #360b15;
+  background-image:
+    radial-gradient(ellipse at 50% 25%, rgba(132, 34, 54, 0.36), transparent 65%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 238, 210, 0.015) 0px,
+      rgba(255, 238, 210, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* 35mm filmstrip sprockets */
+.filmstrip-holes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 12px,
+    rgba(245, 235, 216, 0.11) 12px,
+    rgba(245, 235, 216, 0.11) 26px,
+    transparent 26px,
+    transparent 42px
+  );
+}
+
+/* Hide scrollbars cleanly for horizontal filmstrip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Thin antique gold hairline */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(209, 178, 117, 0.65) 50%, transparent 100%);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .film-grain,
+  .animate-cinema-flicker,
+  .animate-beam-pulse,
+  .motion-ambient {
+    animation: none !important;
+  }
+}
